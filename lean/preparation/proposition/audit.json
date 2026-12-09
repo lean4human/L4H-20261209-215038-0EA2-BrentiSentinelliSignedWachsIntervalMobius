@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The rule on positive letters from the paper extends to negative letters by applying negation twice. Rank one has both signed letters.",
+      "clause": "signed-alphabet",
+      "conclusion": "The equation w i.rev = (w i).rev is the sign rule on the signed alphabet, so these permutations encode the elements of B_n.",
+      "definitions": "The two branches of letter enumerate the negative entries −n through −1 and the positive entries 1 through n in order.",
+      "dependencies": "The signed-alphabet model uses Fin, Equiv.Perm and Fin.rev from the frozen Mathlib imports.",
+      "hypotheses": "Equiv.Perm imposes bijectivity. Reflection of Fin indices sends i to 2n−1−i, which gives integer negation under letter.",
+      "nonvacuity": "The identity permutation of the signed alphabet commutes with reflection at each rank, giving an element of the domain.",
+      "quantifiers": "For each positive rank n the permutation acts on all 2n letters and the reflection identity holds at every index.",
+      "scope_and_credit": "The alphabet and sign rule come from Brenti and Sentinelli, arXiv:2212.04932v1, Section 2 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd n the final positive letter n is unpaired. Positions −1 and 1 have distance two under letter, and rank one has no pair test.",
+      "clause": "wachs-adjacency",
+      "conclusion": "Using w.symm at the two letters and Int.natAbs on their decoded positions imposes exactly the required integer inverse adjacency.",
+      "definitions": "For distinct members of a positive pair the inverse positions are distinct integers. The paper’s bound at most one therefore equals distance one.",
+      "dependencies": "The two Fin indices represent letters via letter, and an inverse permutation and integer absolute distance implement the definition.",
+      "hypotheses": "The letter a must be positive and odd, and letter b must be its successor inside the alphabet. The signed condition also holds on the subtype.",
+      "nonvacuity": "For the identity the inverse positions of each required positive pair are their values, which differ by one at every rank.",
+      "quantifiers": "The universal test covers all available consecutive positive pairs with odd first letter, one pair for each index from 1 through floor(n/2).",
+      "scope_and_credit": "Section 2 on pages 4 and 6 defines i* and the signed Wachs family. Section 4 on page 19 restates the same family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and full prefixes give equal counts. Equality of all counts determines every prefix multiset and then each letter by successive differences.",
+      "clause": "bruhat-comparison",
+      "conclusion": "Entrywise comparison of increasingly sorted prefixes is equivalent to the count at least each threshold being at most the count for the upper endpoint.",
+      "definitions": "Proposition 2.6 identifies type B Bruhat comparisons with type A comparisons on the full signed alphabet. Sorted prefixes encode the latter.",
+      "dependencies": "Theorem 2.4 supplies the sorted tableau criterion. An increasing transposition can only raise sorted prefix entries, giving the full-prefix version.",
+      "hypotheses": "Both endpoints belong to the subtype. Prefix counts use the ambient alphabet and its usual order, with the same length and threshold at both endpoints.",
+      "nonvacuity": "Every point compares to itself, and in rank one the identity compares to the sign flip in the chosen lower-to-upper orientation.",
+      "quantifiers": "The order checks every prefix length from zero to 2n and every signed threshold, for the two chosen signed Wachs endpoints.",
+      "scope_and_credit": "The frozen order applies the ambient type B strong Bruhat relation of Proposition 2.6 on the signed Wachs subset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict upper bound excludes μ(u,v) from the right side. The diagonal formula supplies the base case, including singleton intervals.",
+      "clause": "incidence-mobius",
+      "conclusion": "The incidence inverse of the zeta function gives the diagonal value one and the negative sum of μ(u,x) over u ≤ x < v.",
+      "definitions": "IncidenceAlgebra.mu with coefficient type ℤ supplies the integer Möbius function for the finite signed Wachs order.",
+      "dependencies": "The frozen target installs a locally finite order from the finite carrier and uses the Mathlib incidence algebra on that same subtype.",
+      "hypotheses": "The endpoints and every summation point belong to W(B_n). Finiteness follows from its realization as a subtype of permutations of a finite alphabet.",
+      "nonvacuity": "Diagonal intervals exist at every rank using the identity. Rank one also supplies a strict interval between the identity and the sign flip.",
+      "quantifiers": "The diagonal formula applies to each endpoint. For every strict interval the sum ranges over points from its lower endpoint through points strictly below its upper endpoint.",
+      "scope_and_credit": "The Möbius notation refers to the induced Bruhat order in the paragraph introducing Conjecture 6.2 on page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero lies outside P, rank one is included and u = v is allowed by the weak inequality on the endpoints.",
+      "clause": "positive-rank-comparable-endpoints",
+      "conclusion": "This tests every nonempty interval, allowing arbitrary lower endpoints. The usual incidence extension assigns zero off the order relation.",
+      "definitions": "The paper uses P for the positive integers. The induced Bruhat interval is determined by the lower and upper W(B_n) endpoints.",
+      "dependencies": "The endpoint type and its instance of the induced order come from the previous frozen definitions, with the natural order for 0 < n.",
+      "hypotheses": "The assumptions require positive rank, membership in the signed Wachs subtype, and comparability in the indicated direction.",
+      "nonvacuity": "For each rank the identity satisfies the signed Wachs conditions and is comparable to itself, so the quantifier has substantive instances.",
+      "quantifiers": "The target quantifies over every natural n under the hypothesis 0 < n, then over both subtype endpoints under u ≤ v.",
+      "scope_and_credit": "Conjecture 6.2 states all u and v in the signed family. Proposition 4.15 addresses intervals whose lower endpoint is the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal interval has value 1. At rank one the strict interval from the identity to the sign flip has value −1 by the recurrence.",
+      "clause": "three-integer-values",
+      "conclusion": "The conclusion asserts membership in the three-element set. The value attained on an individual interval is left open.",
+      "definitions": "The Lean finite set on ℤ contains the three distinct integers −1, 0 and 1, which is the same set as the paper’s list.",
+      "dependencies": "The type annotation Set ℤ and the integer Möbius definition are the concrete coefficient and output types of the target.",
+      "hypotheses": "The rank, endpoint subtype and order assumptions are carried into the conclusion, and the Möbius function has integer coefficients.",
+      "nonvacuity": "The diagonal and rank-one strict examples illustrate two permitted values on intervals that satisfy the frozen hypotheses.",
+      "quantifiers": "The membership claim applies uniformly for each positive rank and every ordered comparable pair of signed Wachs permutations.",
+      "scope_and_credit": "Brenti and Sentinelli posed the arbitrary-endpoint conjecture in 2022. The TrureTuring dossier records a later written argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "618184fc9c9a32dc95a7605697d3b806d524e691495ec202767cda50e373f2c0",
+  "repository": "lean4human/L4H-20261209-215038-0EA2-BrentiSentinelliSignedWachsIntervalMobius",
+  "reviewer_operation": "site-review-3P0NaMHhxQ6kEmo5rugSLjeNpH5LmUly09Qw2L_nEUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the positive rank, signed alphabet, signed Wachs constraints, induced Bruhat comparison, interval Möbius function and three-value assertion in Conjecture 6.2. The paper states the conjecture for all endpoints, with off-order entries zero under the usual incidence convention, so comparable intervals carry the entire substantive claim. The lower-interval result and numerical checks in the paper preserve their own scope.",
+  "source_digest": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52",
+  "target_id": "proposition"
+}
