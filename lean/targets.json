@@ -24,6 +24,30 @@
           "value": "命题 4.15 给出了以单位元为下端点的区间的莫比乌斯函数值。此猜想将相同的三值结论推广到下端点任意的区间。"
         }
       },
+      "review": {
+        "boundary_cases": "The position gap between −1 and 1 is two. An unmatched final positive letter is permitted in odd rank, rank one has both signed windows, and diagonal intervals have Möbius value one.",
+        "correspondence": {
+          "conclusion": "The integer Möbius function on this induced poset takes one of the values −1, 0 and 1 on the interval.",
+          "correspondence": "The finite indexing preserves the integer letter order and models sign by reversal. Proposition 2.6 and the sorted-prefix criterion give the Lean count comparison with the lower endpoint on the side of the lesser or equal count.",
+          "definitions": "The ordered signed alphabet and sign symmetry encode B_n. The inverse-position distance for each consecutive odd-even positive pair cuts out W(B_n), and the ambient prefix criterion induces the order.",
+          "hypotheses": "The rank is positive, both endpoints are signed Wachs permutations in that rank, and the lower endpoint is below or equal to the upper endpoint.",
+          "reviewer": "site-review-3P0NaMHhxQ6kEmo5rugSLjeNpH5LmUly09Qw2L_nEUk",
+          "scope": "All positive ranks and all comparable endpoints are covered. The publication credits the original conjecture, the identity-endpoint result and the later written solution.",
+          "source_statement": "ArXiv:2212.04932v1, Section 6, Conjecture 6.2 on page 36 states the Möbius three-value condition for every positive rank in the induced Bruhat order on signed Wachs permutations."
+        },
+        "dependencies": "The order correspondence uses Theorem 2.4 and Proposition 2.6 of the pinned paper. The frozen target uses Mathlib finite permutations, Fin reversal and the integer incidence algebra.",
+        "domains": "Rank is a natural number guarded by positivity. Endpoints are permutations of 2n letters satisfying sign symmetry and integer inverse adjacency, and the function values are integers.",
+        "evidence": {
+          "audit_sha256": "e8eb23de2e01200523c8bae2cc2d6908a60892f1fb2ee084553b6929333ba42c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "618184fc9c9a32dc95a7605697d3b806d524e691495ec202767cda50e373f2c0"
+        },
+        "nonvacuity": "The identity signed permutation is in W(B_n) at every positive rank. Its diagonal interval is included and rank one also has a strict comparable interval.",
+        "preparer": "site-publication-ac8126a7820fe16e88236aa56bb3580a1f2024e7",
+        "reviewer": "site-review-3P0NaMHhxQ6kEmo5rugSLjeNpH5LmUly09Qw2L_nEUk",
+        "source_sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52",
+        "target_digest": "7dee09584d2168b24542e3e58f2f37520f93d5476a6c2f434132fcf57ee653fd"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "ac8126a7820fe16e88236aa56bb3580a1f2024e7",
         "sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7dee09584d2168b24542e3e58f2f37520f93d5476a6c2f434132fcf57ee653fd"
     }
   }
