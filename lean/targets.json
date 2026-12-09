@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215038-0EA2-BrentiSentinelliSignedWachsIntervalMobius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every comparable pair $u\\le v$ in $W(B_n)$, the integer-valued Möbius function of the induced strong Bruhat order satisfies $\\mu(u,v)\\in\\{-1,0,1\\}$.",
+          "title": "Brenti–Sentinelli Conjecture 6.2 on Möbius values of signed Wachs Bruhat intervals",
+          "value": "The conjecture would give the same three possible Möbius values for intervals with arbitrary lower endpoint as for the intervals starting at the identity studied in Proposition 4.15."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，以及 $W(B_n)$ 中每对满足 $u\\le v$ 的元素，诱导强 Bruhat 序的整数值莫比乌斯函数满足 $\\mu(u,v)\\in\\{-1,0,1\\}$。",
+          "title": "带符号 Wachs 排列的 Bruhat 区间的莫比乌斯函数值（Brenti–Sentinelli 猜想 6.2）",
+          "value": "命题 4.15 给出了以单位元为下端点的区间的莫比乌斯函数值。此猜想将相同的三值结论推广到下端点任意的区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Brenti",
+          "Paolo Sentinelli"
+        ],
+        "locator": "§6, Conjecture 6.2 (printed and PDF p. 36). The signed Wachs family is defined in §2 on printed and PDF p. 6.",
+        "path": "README.md",
+        "prior_credit": "In Proposition 4.15, Brenti and Sentinelli give the Möbius formula for intervals starting at the identity in ranks 2m and 2m+1 for m > 0. They report checking Conjecture 6.2 through rank six. The cited TrureTuring dossier gives a written proof for arbitrary comparable endpoints in every positive rank and reports Lean checks of components.",
+        "revision": "ac8126a7820fe16e88236aa56bb3580a1f2024e7",
+        "sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52"
+      },
+      "state": "preparing",
+      "target_digest": "7dee09584d2168b24542e3e58f2f37520f93d5476a6c2f434132fcf57ee653fd"
+    }
+  }
 }
