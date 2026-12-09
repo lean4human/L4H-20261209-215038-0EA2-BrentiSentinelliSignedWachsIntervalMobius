@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $[\\pm n]=\\{-n,\\ldots,-1,1,\\ldots,n\\}$ with its usual integer order. The hyperoctahedral group $B_n$ consists of the bijections $w$ of $[\\pm n]$ satisfying $w(-i)=-w(i)$.",
+      "id": "signed-alphabet",
+      "lean_fragment": "def BrentiSentinelliSignedWachs.letter {n : ℕ} (i : Fin (2 * n)) : ℤ :=\n  if i.val < n then (i.val : ℤ) - (n : ℤ) else (i.val : ℤ) - (n : ℤ) + 1\n\n/-- Sign reversal reverses the ordered alphabet. -/\ndef BrentiSentinelliSignedWachs.IsSigned {n : ℕ}\n    (w : Equiv.Perm (Fin (2 * n))) : Prop :=\n  ∀ i : Fin (2 * n), w i.rev = (w i).rev",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A signed Wachs permutation is an element $w\\in B_n$ such that\n$$\n\\bigl|w^{-1}(2a-1)-w^{-1}(2a)\\bigr|=1\n\\qquad(1\\le a\\le\\lfloor n/2\\rfloor).\n$$\nThe inverse positions are integers. In particular, the distance between positions $-1$ and $1$ is two.",
+      "id": "wachs-adjacency",
+      "lean_fragment": "def BrentiSentinelliSignedWachs.HasAdjacentPairs {n : ℕ}\n    (w : Equiv.Perm (Fin (2 * n))) : Prop :=\n  ∀ a b : Fin (2 * n), 0 < BrentiSentinelliSignedWachs.letter a →\n    BrentiSentinelliSignedWachs.letter a % 2 = 1 →\n    BrentiSentinelliSignedWachs.letter b = BrentiSentinelliSignedWachs.letter a + 1 →\n    Int.natAbs (BrentiSentinelliSignedWachs.letter (w.symm a) -\n      BrentiSentinelliSignedWachs.letter (w.symm b)) = 1\n\nabbrev BrentiSentinelliSignedWachs (n : ℕ) :=\n  {w : Equiv.Perm (Fin (2 * n)) //\n    BrentiSentinelliSignedWachs.IsSigned w ∧ BrentiSentinelliSignedWachs.HasAdjacentPairs w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $W(B_n)$ of these permutations inherits the strong Bruhat order from $B_n$. Equivalently, $u\\le v$ holds if and only if, for every prefix length and every signed letter $q$, the prefix of the full word $w(-n),\\ldots,w(-1),w(1),\\ldots,w(n)$ for $u$ contains at most as many entries at least $q$ as the corresponding prefix for $v$.",
+      "id": "bruhat-comparison",
+      "lean_fragment": "def BrentiSentinelliSignedWachs.prefixCount {n : ℕ} (w : BrentiSentinelliSignedWachs n)\n    (p : Fin (2 * n + 1)) (q : Fin (2 * n)) : ℕ :=\n  (Finset.univ.filter fun i : Fin (2 * n) => i.val < p.val ∧ q ≤ w.val i).card\n\n/-- The induced strong Bruhat order via the type-A prefix criterion and\n    the type-B order embedding (Proposition 2.6). -/\ninstance BrentiSentinelliSignedWachs.instPreorder (n : ℕ) :\n    Preorder (BrentiSentinelliSignedWachs n) where\n  le u v := ∀ p q, BrentiSentinelliSignedWachs.prefixCount u p q ≤\n    BrentiSentinelliSignedWachs.prefixCount v p q\n  le_refl _ _ _ := le_rfl\n  le_trans _ _ _ huv hvw p q := (huv p q).trans (hvw p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On this induced poset, $\\mu(u,u)=1$ and for $u<v$,\n$$\n\\mu(u,v)=-\\sum_{\\substack{x\\in W(B_n)\\\\u\\le x<v}}\\mu(u,x).\n$$",
+      "id": "incidence-mobius",
+      "lean_fragment": "noncomputable instance BrentiSentinelliSignedWachs.instLocallyFiniteOrder (n : ℕ) :\n    LocallyFiniteOrder (BrentiSentinelliSignedWachs n) :=\n  LocallyFiniteOrder.ofFiniteIcc fun _ _ => Set.toFinite _\n\n/-- The integer-valued Möbius function on signed Wachs permutations. -/\nnoncomputable def BrentiSentinelliSignedWachs.mobius {n : ℕ}\n    (u v : BrentiSentinelliSignedWachs n) : ℤ := by\n  classical\n  exact IncidenceAlgebra.mu ℤ u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every comparable pair $u\\le v$ in $W(B_n)$",
+      "id": "positive-rank-comparable-endpoints",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ u v : BrentiSentinelliSignedWachs n, u ≤ v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integer-valued Möbius function of the induced strong Bruhat order satisfies $\\mu(u,v)\\in\\{-1,0,1\\}$.",
+      "id": "three-integer-values",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → ∀ u v : BrentiSentinelliSignedWachs n, u ≤ v →\n    BrentiSentinelliSignedWachs.mobius u v ∈ ({-1, 0, 1} : Set ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac8126a7820fe16e88236aa56bb3580a1f2024e7",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the signed Wachs condition through integer inverse-position distances and the induced strong Bruhat order through ambient signed prefix comparisons. It asks for the integer Möbius value of every comparable interval to lie in the specified three-element set.",
+      "credit": "Francesco Brenti and Paolo Sentinelli posed Conjecture 6.2 in arXiv:2212.04932v1 in 2022 and reported checks through rank six. The fixed TrureTuring dossier records the general written proof and reports Lean checks of components.",
+      "motivation": "Proposition 4.15 gives the three-valued behavior on signed Wachs Bruhat intervals starting at the identity. Conjecture 6.2 asks for the same restriction for arbitrary lower endpoints in every positive rank.",
+      "statement": "For every positive integer $n$ and every comparable pair $u\\le v$ in $W(B_n)$, the integer-valued Möbius function of the induced strong Bruhat order satisfies $\\mu(u,v)\\in\\{-1,0,1\\}$.",
+      "title": "Brenti–Sentinelli Conjecture 6.2 on Möbius values of signed Wachs Bruhat intervals"
+    },
+    "zh": {
+      "contribution": "冻结命题用逆像位置的实际整数差刻画带符号 Wachs 排列，并用完整带符号字的前缀计数表示诱导强 Bruhat 序。其结论覆盖每个正秩的全部可比区间。",
+      "credit": "Francesco Brenti 与 Paolo Sentinelli 于 2022 年在 arXiv:2212.04932v1 提出猜想 6.2，并报告验证至秩六。固定的 TrureTuring 档案记录了全秩书面证明及部分 Lean 组件检查。",
+      "motivation": "原论文命题 4.15 计算了以单位元为下端点的区间。猜想 6.2 将莫比乌斯函数值的三值限制推广到每个正秩中下端点任意的区间。",
+      "statement": "对每个正整数 $n$，以及 $W(B_n)$ 中每对满足 $u\\le v$ 的元素，诱导强 Bruhat 序的整数值莫比乌斯函数满足 $\\mu(u,v)\\in\\{-1,0,1\\}$。",
+      "title": "带符号 Wachs 排列的 Bruhat 区间的莫比乌斯函数值（Brenti–Sentinelli 猜想 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215038-0EA2-BrentiSentinelliSignedWachsIntervalMobius",
+  "review_scope": {
+    "boundary_cases": "The position gap between −1 and 1 is two. An unmatched final positive letter is permitted in odd rank, rank one has both signed windows, and diagonal intervals have Möbius value one.",
+    "correspondence": {
+      "conclusion": "The integer Möbius function on this induced poset takes one of the values −1, 0 and 1 on the interval.",
+      "correspondence": "The finite indexing preserves the integer letter order and models sign by reversal. Proposition 2.6 and the sorted-prefix criterion give the Lean count comparison with the lower endpoint on the side of the lesser or equal count.",
+      "definitions": "The ordered signed alphabet and sign symmetry encode B_n. The inverse-position distance for each consecutive odd-even positive pair cuts out W(B_n), and the ambient prefix criterion induces the order.",
+      "hypotheses": "The rank is positive, both endpoints are signed Wachs permutations in that rank, and the lower endpoint is below or equal to the upper endpoint.",
+      "reviewer": "site-review-3P0NaMHhxQ6kEmo5rugSLjeNpH5LmUly09Qw2L_nEUk",
+      "scope": "All positive ranks and all comparable endpoints are covered. The publication credits the original conjecture, the identity-endpoint result and the later written solution.",
+      "source_statement": "ArXiv:2212.04932v1, Section 6, Conjecture 6.2 on page 36 states the Möbius three-value condition for every positive rank in the induced Bruhat order on signed Wachs permutations."
+    },
+    "dependencies": "The order correspondence uses Theorem 2.4 and Proposition 2.6 of the pinned paper. The frozen target uses Mathlib finite permutations, Fin reversal and the integer incidence algebra.",
+    "domains": "Rank is a natural number guarded by positivity. Endpoints are permutations of 2n letters satisfying sign symmetry and integer inverse adjacency, and the function values are integers.",
+    "nonvacuity": "The identity signed permutation is in W(B_n) at every positive rank. Its diagonal interval is included and rank one also has a strict comparable interval.",
+    "preparer": "site-publication-ac8126a7820fe16e88236aa56bb3580a1f2024e7",
+    "reviewer": "site-review-3P0NaMHhxQ6kEmo5rugSLjeNpH5LmUly09Qw2L_nEUk",
+    "source_sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52",
+    "target_digest": "7dee09584d2168b24542e3e58f2f37520f93d5476a6c2f434132fcf57ee653fd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Brenti",
+      "Paolo Sentinelli"
+    ],
+    "locator": "§6, Conjecture 6.2 (printed and PDF p. 36). The signed Wachs family is defined in §2 on printed and PDF p. 6.",
+    "path": "README.md",
+    "prior_credit": "In Proposition 4.15, Brenti and Sentinelli give the Möbius formula for intervals starting at the identity in ranks 2m and 2m+1 for m > 0. They report checking Conjecture 6.2 through rank six. The cited TrureTuring dossier gives a written proof for arbitrary comparable endpoints in every positive rank and reports Lean checks of components.",
+    "revision": "ac8126a7820fe16e88236aa56bb3580a1f2024e7",
+    "sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52"
+  },
+  "source_digest": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52",
+  "sources": {
+    "README.md": {
+      "sha256": "07f97b8f209b6942da6cb3a9529e283ae014df07cc6061fa5bef66020bf11b52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra\nimport Mathlib.Data.Fin.Rev\nimport Mathlib.Data.Fintype.Perm\n\n/-- The integer value of a position or letter in the ordered alphabet\n    -n, ..., -1, 1, ..., n. -/\ndef BrentiSentinelliSignedWachs.letter {n : ℕ} (i : Fin (2 * n)) : ℤ :=\n  if i.val < n then (i.val : ℤ) - (n : ℤ) else (i.val : ℤ) - (n : ℤ) + 1\n\n/-- Sign reversal reverses the ordered alphabet. -/\ndef BrentiSentinelliSignedWachs.IsSigned {n : ℕ}\n    (w : Equiv.Perm (Fin (2 * n))) : Prop :=\n  ∀ i : Fin (2 * n), w i.rev = (w i).rev\n\n/-- Each pair of consecutive positive letters starting at an odd letter has\n    inverse positions at integer distance one. -/\ndef BrentiSentinelliSignedWachs.HasAdjacentPairs {n : ℕ}\n    (w : Equiv.Perm (Fin (2 * n))) : Prop :=\n  ∀ a b : Fin (2 * n), 0 < BrentiSentinelliSignedWachs.letter a →\n    BrentiSentinelliSignedWachs.letter a % 2 = 1 →\n    BrentiSentinelliSignedWachs.letter b = BrentiSentinelliSignedWachs.letter a + 1 →\n    Int.natAbs (BrentiSentinelliSignedWachs.letter (w.symm a) -\n      BrentiSentinelliSignedWachs.letter (w.symm b)) = 1\n\nabbrev BrentiSentinelliSignedWachs (n : ℕ) :=\n  {w : Equiv.Perm (Fin (2 * n)) //\n    BrentiSentinelliSignedWachs.IsSigned w ∧ BrentiSentinelliSignedWachs.HasAdjacentPairs w}\n\n/-- Count entries at least q in the first p positions of the full signed word. -/\ndef BrentiSentinelliSignedWachs.prefixCount {n : ℕ} (w : BrentiSentinelliSignedWachs n)\n    (p : Fin (2 * n + 1)) (q : Fin (2 * n)) : ℕ :=\n  (Finset.univ.filter fun i : Fin (2 * n) => i.val < p.val ∧ q ≤ w.val i).card\n\n/-- The induced strong Bruhat order via the type-A prefix criterion and\n    the type-B order embedding (Proposition 2.6). -/\ninstance BrentiSentinelliSignedWachs.instPreorder (n : ℕ) :\n    Preorder (BrentiSentinelliSignedWachs n) where\n  le u v := ∀ p q, BrentiSentinelliSignedWachs.prefixCount u p q ≤\n    BrentiSentinelliSignedWachs.prefixCount v p q\n  le_refl _ _ _ := le_rfl\n  le_trans _ _ _ huv hvw p q := (huv p q).trans (hvw p q)\n\nnoncomputable instance BrentiSentinelliSignedWachs.instLocallyFiniteOrder (n : ℕ) :\n    LocallyFiniteOrder (BrentiSentinelliSignedWachs n) :=\n  LocallyFiniteOrder.ofFiniteIcc fun _ _ => Set.toFinite _\n\n/-- The integer-valued Möbius function on signed Wachs permutations. -/\nnoncomputable def BrentiSentinelliSignedWachs.mobius {n : ℕ}\n    (u v : BrentiSentinelliSignedWachs n) : ℤ := by\n  classical\n  exact IncidenceAlgebra.mu ℤ u v\n\n/-- Brenti–Sentinelli, Conjecture 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ u v : BrentiSentinelliSignedWachs n, u ≤ v →\n    BrentiSentinelliSignedWachs.mobius u v ∈ ({-1, 0, 1} : Set ℤ)\n",
+    "state": "preparing",
+    "target_digest": "7dee09584d2168b24542e3e58f2f37520f93d5476a6c2f434132fcf57ee653fd"
+  },
+  "target_id": "proposition"
+}
